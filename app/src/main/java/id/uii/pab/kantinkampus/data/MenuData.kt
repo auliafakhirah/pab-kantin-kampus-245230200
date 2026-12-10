@@ -1,15 +1,11 @@
 package id.uii.pab.kantinkampus.data
 
 import id.uii.pab.kantinkampus.model.Menu
-
-// TODO T1: Isi daftar ini dengan minimal 5 menu buatan Anda sendiri.
-//  - Gunakan data class Menu(id, name, price, category, description).
-//  - id unik, dimulai dari 1.
-//  - price dalam rupiah tanpa titik, misalnya 12000.
-//  - category berisi "Makanan" atau "Minuman".
-//  - description cukup satu kalimat.
-//  Contoh format satu baris (jangan dipakai apa adanya):
-//  Menu(1, "Nama Menu", 12000, "Makanan", "Deskripsi singkat menu."),
 val dummyMenus: List<Menu> = listOf(
+    Menu(1, "Nasi Ayam Geprek", 15000, "Makanan", "Nasi ayam geprek dengan berbagai pilihan level cabai."),
+    Menu(2, "Mie Ayam", 12000, "Makanan", "Mie dengan potongan ayam dan sayuran."),
+    Menu(3, "Air Es", 2000, "Minuman", "Air dingin dengan es batu."),
+    Menu(4, "Jus Mangga", 7000, "Minuman", "Mangga yang manis dan segar."),
+    Menu(5, "Sate Taichan", 22000, "Makanan", "Sate taichan dengan ayam yang juicy.")
 
 )

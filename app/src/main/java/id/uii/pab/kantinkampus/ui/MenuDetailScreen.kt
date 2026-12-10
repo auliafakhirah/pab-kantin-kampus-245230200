@@ -12,6 +12,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import id.uii.pab.kantinkampus.model.Menu
+import androidx.compose.ui.unit.sp
+
+
 
 /**
  * Layar detail satu menu.
@@ -24,13 +27,48 @@ fun MenuDetailScreen(
     menu: Menu?,
     onBack: () -> Unit
 ) {
-    // TODO T1: Buat Column (fillMaxSize, padding 16.dp) berisi:
-    //  - tombol kembali: TextButton(onClick = onBack) { Text("←") }
-    //  - jika menu == null: Text("Menu tidak ditemukan")
-    //  - jika tidak:
-    //    - nama menu (gaya headlineSmall)
-    //    - harga: formatRupiah(menu.price)
-    //    - Text("Kategori: ...") berisi menu.category
-    //    - Text("Deskripsi") dengan gaya titleMedium, lalu menu.description
-    //  Semua teks harus diambil dari objek menu, bukan diketik langsung.
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp)
+    ) {
+        TextButton(onClick = onBack) {
+            Text(
+                text = "←",
+                fontSize = 36.sp
+            )
+        }
+
+        if (menu == null) {
+            Text("Menu tidak ditemukan")
+        } else {
+            Text(
+                text = menu.name,
+                style = MaterialTheme.typography.headlineSmall
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Text(
+                text = formatRupiah(menu.price)
+            )
+
+            Text(
+                text = "Kategori: ${menu.category}"
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            Text(
+                text = "Deskripsi",
+                style = MaterialTheme.typography.titleMedium
+            )
+
+            Text(
+                text = menu.description
+            )
+        }
+    }
+
 }

@@ -1,3 +1,4 @@
+
 package id.uii.pab.kantinkampus
 
 import android.os.Bundle
@@ -15,8 +16,10 @@ import id.uii.pab.kantinkampus.ui.MenuViewModel
 import id.uii.pab.kantinkampus.ui.theme.AppTheme
 
 class MainActivity : ComponentActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         setContent {
             AppTheme {
                 KantinApp()
@@ -27,27 +30,44 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun KantinApp() {
+
     val navController = rememberNavController()
     val viewModel: MenuViewModel = viewModel()
 
-    NavHost(navController = navController, startDestination = "list") {
-        composable("list") {
-            // TODO T2: Panggil loadMenus() satu kali saat layar tampil:
-            //  LaunchedEffect(Unit) { viewModel.loadMenus() }
+    NavHost(
+        navController = navController,
+        startDestination = "list"
+    ) {
 
-            // TODO T1: Tampilkan MenuListScreen dengan:
-            //  - menus = dummyMenus  (sementara; di T2 ganti dengan viewModel.menus)
-            //  - isLoading = false  (sementara; di T2 ganti dengan viewModel.isLoading)
-            //  - onMenuClick = { id -> navController.navigate("detail/$id") }
+        // HALAMAN DAFTAR MENU
+        composable("list") {
+
+            LaunchedEffect(Unit) {
+                viewModel.loadMenus()
+            }
+
+            MenuListScreen(
+                menus = viewModel.menus,
+                isLoading = viewModel.isLoading,
+                onMenuClick = { id ->
+                    navController.navigate("detail/$id")
+                }
+            )
         }
 
-        // TODO T1: Tambahkan route detail di sini:
-        //  composable("detail/{menuId}") { backStackEntry ->
-        //      val menuId = backStackEntry.arguments?.getString("menuId")?.toIntOrNull() ?: 0
-        //      Tampilkan MenuDetailScreen dengan:
-        //      - menu = dummyMenus.find { it.id == menuId }
-        //        (di T2 ganti dengan viewModel.getMenuById(menuId))
-        //      - onBack = { navController.popBackStack() }
-        //  }
+        // HALAMAN DETAIL MENU
+        composable("detail/{menuId}") { entry ->
+
+            val menuId = entry.arguments
+                ?.getString("menuId")
+                ?.toIntOrNull() ?: 0
+
+            MenuDetailScreen(
+                menu = viewModel.getMenuById(menuId),
+                onBack = {
+                    navController.popBackStack()
+                }
+            )
+        }
     }
 }
